@@ -41,16 +41,11 @@ function App() {
           <p className="drop-label">THE FIRST CHAPTER</p>
           <h2>DROP 001</h2>
 
-          <div className="product-rail">
-            {products.map((product) => (
-              <div className="product" key={product.name}>
-                <div
-                  className="product-placeholder"
-                  style={{ backgroundColor: product.color }}
-                />
-              </div>
-            ))}
-          </div>
+          <div className="metal-rail" aria-label="Empty clothing rail">
+  <div className="rail-support" />
+  <div className="rail-bar" />
+  <div className="rail-support" />
+</div>
 
           <button className="explore-button">
             EXPLORE DROP <span>↗</span>

@@ -1,13 +1,67 @@
-import './index.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import './index.css';
+
+const products = [
+  { color: '#F0EDE5', name: 'IVORY' },
+  { color: '#171717', name: 'BLACK' },
+  { color: '#77796A', name: 'OLIVE' },
+  { color: '#704747', name: 'BURGUNDY' },
+  { color: '#292929', name: 'CHARCOAL' },
+];
 
 function App() {
   return (
-    <main>
-      <h1>THE SAVAGE ORIGIN</h1>
-      <p>BORN WILD. BUILT DIFFERENT.</p>
-      <h2>DROP 001</h2>
+    <main className="home">
+      <header className="header">
+        <a className="logo" href="#">TS<span>.</span></a>
+
+        <nav>
+          <a href="#collections">COLLECTIONS</a>
+          <a href="#drop">DROPS</a>
+          <a href="#story">STORY</a>
+          <a href="#archive">ARCHIVE</a>
+        </nav>
+
+        <div className="header-icons">
+          <button aria-label="Search">⌕</button>
+          <button aria-label="Favorites">♡</button>
+          <button aria-label="Bag">♧</button>
+        </div>
+      </header>
+
+      <section className="hero" id="drop">
+        <p className="eyebrow">THE ORIGIN OF SOMETHING DIFFERENT</p>
+
+        <h1>THE SAVAGE<br />ORIGIN</h1>
+
+        <p className="slogan">BORN WILD. BUILT DIFFERENT.</p>
+
+        <div className="collection" id="collections">
+          <p className="drop-label">THE FIRST CHAPTER</p>
+          <h2>DROP 001</h2>
+
+          <div className="product-rail">
+            {products.map((product) => (
+              <div className="product" key={product.name}>
+                <div
+                  className="product-placeholder"
+                  style={{ backgroundColor: product.color }}
+                />
+              </div>
+            ))}
+          </div>
+
+          <button className="explore-button">
+            EXPLORE DROP <span>↗</span>
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <span>THE SAVAGE ORIGIN</span>
+        <span>EST. 2026</span>
+      </footer>
     </main>
   );
 }

@@ -304,3 +304,12 @@ footer {
   border-radius: 50%;
   border: 1px solid #888;
 }
+.color-dot {
+  padding: 0;
+  cursor: pointer;
+}
+
+.color-dot.selected {
+  outline: 2px solid #B99A5B;
+  outline-offset: 4px;
+}

@@ -263,3 +263,44 @@ footer {
     0 5px 12px #000,
     0 0 10px #B99A5B22;
 }
+.rail-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin: 25px auto;
+}
+
+.rail-controls > button {
+  color: #F5F3EF;
+  background: transparent;
+  border: 1px solid #B99A5B;
+  padding: 10px 18px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.rail-dots,
+.color-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rail-dots span {
+  width: 22px;
+  height: 3px;
+  background: #555;
+}
+
+.rail-dots .active {
+  background: #B99A5B;
+}
+
+.color-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #888;
+}

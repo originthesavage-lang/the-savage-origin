@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-
+import Admin from './Admin';
 const products = [
   { color: '#F0EDE5', name: 'IVORY' },
   { color: '#171717', name: 'BLACK' },
@@ -86,8 +86,10 @@ function App() {
   );
 }
 
+const Page = window.location.pathname === '/admin' ? Admin : App;
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <Page />
   </React.StrictMode>
 );

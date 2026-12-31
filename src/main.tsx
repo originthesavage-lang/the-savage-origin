@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import Admin from './Admin';
+import { supabase } from './lib/supabase';
 const products = [
   { color: '#F0EDE5', name: 'IVORY' },
   { color: '#171717', name: 'BLACK' },

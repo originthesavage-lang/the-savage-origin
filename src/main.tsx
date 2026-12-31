@@ -56,13 +56,17 @@ function App() {
     <span />
   </div>
 
-  <<button
-  key={color}
-  className={`color-dot ${selectedColor === color ? 'selected' : ''}`}
-  style={{ backgroundColor: color }}
-  onClick={() => setSelectedColor(color)}
-  aria-label={`Select color ${color}`}
-/>
+  <div className="color-dots">
+  {['#F5F3EF', '#171717', '#77796A', '#704747', '#B99A5B'].map((color) => (
+    <button
+      key={color}
+      className={`color-dot ${selectedColor === color ? 'selected' : ''}`}
+      style={{ backgroundColor: color }}
+      onClick={() => setSelectedColor(color)}
+      aria-label={`Select color ${color}`}
+    />
+  ))}
+</div>
     ))}
   </div>
 

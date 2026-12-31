@@ -69,8 +69,6 @@ function App() {
     />
   ))}
 </div>
-    ))}
-  </div>
 
   <button>NEXT</button>
 </div>

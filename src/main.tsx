@@ -46,7 +46,29 @@ function App() {
   <div className="rail-bar" />
   <div className="rail-support" />
 </div>
+<div className="rail-controls">
+  <button>PREV</button>
 
+  <div className="rail-dots">
+    <span className="active" />
+    <span />
+    <span />
+    <span />
+    <span />
+  </div>
+
+  <div className="color-dots">
+    {['#F5F3EF', '#171717', '#77796A', '#704747', '#B99A5B'].map((color) => (
+      <span
+        key={color}
+        className="color-dot"
+        style={{ backgroundColor: color }}
+      />
+    ))}
+  </div>
+
+  <button>NEXT</button>
+</div>
           <button className="explore-button">
             EXPLORE DROP <span>↗</span>
           </button>

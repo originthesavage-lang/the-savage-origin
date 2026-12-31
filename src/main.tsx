@@ -11,10 +11,9 @@ const products = [
 ];
 
 function App() {
+  const [selectedColor, setSelectedColor] = React.useState('#F5F3EF');
+
   return (
-    <main className="home">
-      <header className="header">
-        <a className="logo" href="#">TS<span>.</span></a>
 
         <nav>
           <a href="#collections">COLLECTIONS</a>

@@ -313,3 +313,56 @@ footer {
   outline: 2px solid #B99A5B;
   outline-offset: 4px;
 }
+/* ADMIN CENTER */
+
+.admin {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: radial-gradient(ellipse at top, #292929, #0A0A0A 70%);
+  color: #F5F3EF;
+  text-align: center;
+}
+
+.admin h1 {
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+.admin h2 {
+  color: #B99A5B;
+  letter-spacing: 4px;
+}
+
+.admin form {
+  width: 100%;
+  max-width: 380px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin input {
+  padding: 16px;
+  background: #171717;
+  border: 1px solid #555;
+  color: #F5F3EF;
+  outline: none;
+}
+
+.admin input:focus {
+  border-color: #B99A5B;
+}
+
+.admin button {
+  padding: 16px;
+  background: #B99A5B;
+  color: #0A0A0A;
+  border: none;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.admin button:hover {
+  background: #F5F3EF;
+}

@@ -462,7 +462,7 @@ export default function Products() {
   }
 
   return (
-    <section>
+    <section className="savage-products">
       <h2>PRODUCTS</h2>
 
       <h3>{editingId ? 'EDIT PRODUCT' : 'ADD PRODUCT'}</h3>

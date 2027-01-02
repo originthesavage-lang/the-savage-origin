@@ -461,7 +461,118 @@ export default function Products() {
       .reduce((total, item) => total + item.stock, 0);
   }
 
-  return (
+  return (<style>{`
+  .savage-products {
+    width: 100%;
+    color: #e8e8e8;
+    background: #101010;
+    padding: 28px;
+    border: 1px solid #343434;
+    box-sizing: border-box;
+  }
+
+  .savage-products h2,
+  .savage-products h3 {
+    color: #d0d0d0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .savage-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 850px;
+  }
+
+  .savage-product-form input:not([type="checkbox"]):not([type="file"]),
+  .savage-product-form textarea,
+  .savage-product-form select {
+    width: 100%;
+    min-height: 50px;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    color: #eeeeee;
+    background: #191919;
+    border: 1px solid #555;
+    border-radius: 5px;
+    font: inherit;
+    outline: none;
+  }
+
+  .savage-product-form input:focus,
+  .savage-product-form textarea:focus,
+  .savage-product-form select:focus {
+    border-color: #c0c0c0;
+    box-shadow: 0 0 0 2px #aaaaaa22;
+  }
+
+  .savage-product-form textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .savage-product-form select option {
+    background: #191919;
+    color: white;
+  }
+
+  .savage-product-form label {
+    color: #c5c5c5;
+  }
+
+  .savage-product-form input[type="checkbox"] {
+    accent-color: #bdbdbd;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  .savage-product-form input[type="file"] {
+    width: 100%;
+    padding: 18px;
+    box-sizing: border-box;
+    color: #ccc;
+    background: #191919;
+    border: 1px dashed #777;
+    border-radius: 5px;
+  }
+
+  .savage-product-form button,
+  .savage-products > button,
+  .savage-products article button {
+    min-height: 48px;
+    padding: 12px 22px;
+    color: #111;
+    background: linear-gradient(135deg, #eeeeee, #999999);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .savage-products article {
+    background: #181818;
+    border: 1px solid #444 !important;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .savage-products {
+      padding: 16px;
+    }
+
+    .savage-product-form {
+      gap: 13px;
+    }
+
+    .savage-product-form button {
+      width: 100%;
+    }
+  }
+`}</style>
     <section className="savage-products">
       <h2>PRODUCTS</h2>
 

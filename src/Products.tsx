@@ -195,7 +195,7 @@ export default function Products() {
   }
 
   async function uploadFiles(productId: string) {
-    if (newFiles.length === 0) return;
+   
 
     const uploadedAssets: {
       id: string;

@@ -105,7 +105,7 @@ export default function Products() {
   return (
     <section>
       <h2>PRODUCTS</h2>
-
+<p>Catégories chargées : {categories.length}</p>
       <h3>ADD PRODUCT</h3>
 
       <form onSubmit={createProduct}>

@@ -461,7 +461,9 @@ export default function Products() {
       .reduce((total, item) => total + item.stock, 0);
   }
 
-  return (<style>{`
+return (
+    <>
+      <style>{`
   .savage-products {
     width: 100%;
     color: #e8e8e8;
@@ -807,6 +809,7 @@ export default function Products() {
           </article>
         );
       })}
-    </section>
+     </section>
+    </>
   );
 }

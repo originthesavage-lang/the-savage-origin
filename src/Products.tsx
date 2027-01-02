@@ -467,7 +467,7 @@ export default function Products() {
 
       <h3>{editingId ? 'EDIT PRODUCT' : 'ADD PRODUCT'}</h3>
 
-      <form onSubmit={saveProduct}>
+     <form className="savage-product-form" onSubmit={saveProduct}>
         <input
           type="text"
           placeholder="PRODUCT NAME"

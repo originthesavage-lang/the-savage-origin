@@ -181,7 +181,7 @@ export default function Admin() {
       <h1>THE SAVAGE ORIGIN</h1>
       <p>ADMIN CENTER</p>
       <h2>Welcome to your Admin Center</h2>
-
+<Products />
       <section style={{ marginTop: 40 }}>
         <h2>PROMO CODES</h2>
         <p>Create single-use discount codes in DA.</p>

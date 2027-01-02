@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { supabase } from './supabase';
-
+import Products from './Products';
 type PromoCode = {
   id: string;
   code: string;

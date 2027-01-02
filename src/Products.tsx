@@ -189,5 +189,4 @@ export default function Products() {
         </article>
       ))}
     </section>
-  );
-}
+  

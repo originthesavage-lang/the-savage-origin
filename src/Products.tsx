@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { supabase } from './supabase';
 
@@ -6,7 +7,7 @@ type Product = {
   name: string;
   description: string | null;
   price: number;
-  category: string | null;
+  category_id: string | null;
   created_at: string;
 };
 
@@ -35,7 +36,7 @@ export default function Products() {
     const [productsResult, categoriesResult] = await Promise.all([
       supabase
         .from('products')
-        .select('id, name, description, price, category, created_at')
+        .select('id, name, description, price, category_id, created_at')
         .order('created_at', { ascending: false }),
 
       supabase
@@ -44,19 +45,24 @@ export default function Products() {
         .order('name', { ascending: true }),
     ]);
 
+    if (categoriesResult.error) {
+      console.error('Categories error:', categoriesResult.error);
+    } else {
+      setCategories(categoriesResult.data || []);
+    }
+
+    if (productsResult.error) {
+      console.error('Products error:', productsResult.error);
+    } else {
+      setProducts(productsResult.data || []);
+    }
+
     if (productsResult.error || categoriesResult.error) {
-  console.error('Products error:', productsResult.error);
-  console.error('Categories error:', categoriesResult.error);
+      setError(
+        `Produits : ${productsResult.error?.message || 'OK'} | Catégories : ${categoriesResult.error?.message || 'OK'}`
+      );
+    }
 
-  setError(
-    `Produits : ${productsResult.error?.message || 'OK'} | Catégories : ${categoriesResult.error?.message || 'OK'}`
-  );
-
-  setLoading(false);
-  return;
-}
-    setProducts((productsResult.data || []) as Product[]);
-    setCategories((categoriesResult.data || []) as Category[]);
     setLoading(false);
   }
 
@@ -88,11 +94,11 @@ export default function Products() {
         name: name.trim(),
         description: description.trim() || null,
         price: productPrice,
-        category,
+        category_id: category,
       });
 
     if (error) {
-      setMessage('Erreur lors de la création du produit.');
+      setMessage(`Erreur : ${error.message}`);
       setSaving(false);
       return;
     }
@@ -110,7 +116,8 @@ export default function Products() {
   return (
     <section>
       <h2>PRODUCTS</h2>
-<p>Catégories chargées : {categories.length}</p>
+      <p>Catégories chargées : {categories.length}</p>
+
       <h3>ADD PRODUCT</h3>
 
       <form onSubmit={createProduct}>
@@ -188,8 +195,9 @@ export default function Products() {
 
           <p>
             Category:{' '}
-            {categories.find((item) => item.id === product.category)?.name ||
-              'Unknown category'}
+            {categories.find(
+              (item) => item.id === product.category_id
+            )?.name || 'Unknown category'}
           </p>
 
           <p>{product.description || 'No description'}</p>

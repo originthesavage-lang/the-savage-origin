@@ -45,11 +45,16 @@ export default function Products() {
     ]);
 
     if (productsResult.error || categoriesResult.error) {
-      setError('Impossible de charger les produits ou les catégories.');
-      setLoading(false);
-      return;
-    }
+  console.error('Products error:', productsResult.error);
+  console.error('Categories error:', categoriesResult.error);
 
+  setError(
+    `Produits : ${productsResult.error?.message || 'OK'} | Catégories : ${categoriesResult.error?.message || 'OK'}`
+  );
+
+  setLoading(false);
+  return;
+}
     setProducts((productsResult.data || []) as Product[]);
     setCategories((categoriesResult.data || []) as Category[]);
     setLoading(false);
